@@ -9,6 +9,8 @@ toolchain:
   - zephyr
   - cross-compile
   - arcmwdt
+ram: 128
+flash: 32
 testing:
   ignore_tags:
     - net
