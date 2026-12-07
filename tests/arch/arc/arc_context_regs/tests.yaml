@@ -1,0 +1,15 @@
+common:
+  arch_allow: arc
+  tags:
+    - arch
+    - context
+tests:
+  arch.arc.context_regs: {}
+  arch.arc.context_regs.userspace:
+    filter: CONFIG_ARCH_HAS_USERSPACE
+    extra_configs:
+      - CONFIG_TEST_USERSPACE=y
+  arch.arc.context_regs.timer_rirq:
+    filter: CONFIG_ARC_FIRQ
+    extra_configs:
+      - CONFIG_ARCV2_TIMER_IRQ_PRIORITY=1
