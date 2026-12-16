@@ -1,0 +1,14 @@
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/cpu/snps,av5rhx.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/base/base.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/base/pm.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/cpu/cpu.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/cpu/riscv-common.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/interrupt-controller/riscv,cpu-intc.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/interrupt-controller/interrupt-controller.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/serial/ns16550.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/pcie/host/pcie-device.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/pinctrl/pinctrl-device.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/reset/reset-device.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/serial/uart-controller.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/interrupt-controller/sifive,clint0.yaml
+/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings/timer/riscv,machine-timer.yaml
