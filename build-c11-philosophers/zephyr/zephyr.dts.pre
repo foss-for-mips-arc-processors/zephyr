@@ -1,0 +1,108 @@
+# 0 "/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/misc/empty_file.c"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rhx100.dts" 1
+/dts-v1/;
+
+# 1 "/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v/rhx100.dtsi" 1
+# 1 "/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v/rhx1xx.dtsi" 1
+/ {
+ #address-cells = <1>;
+ #size-cells = <1>;
+
+ cpus {
+  timebase-frequency = <25000000>;
+  #address-cells = <1>;
+  #size-cells = <0>;
+
+  cpu0: cpu@0 {
+   compatible = "snps,av5rhx", "riscv";
+   reg = <0>;
+   device_type = "cpu";
+   clock-frequency = <25000000>;
+   riscv,isa-base = "rv32i";
+   riscv,isa-extensions = "i", "m", "a", "c", "zicsr", "zifencei",
+            "zba", "zbb", "zbc", "zbs";
+
+   cpu0_intc: interrupt-controller {
+    compatible = "riscv,cpu-intc";
+    interrupt-controller;
+    #address-cells = <0>;
+    #interrupt-cells = <1>;
+   };
+  };
+ };
+
+ soc {
+  compatible = "simple-bus";
+  ranges;
+  interrupt-parent = <&clint>;
+  #address-cells = <1>;
+  #size-cells = <1>;
+
+  uart0: serial@94000000 {
+   compatible = "ns16550", "snps,dw-apb-uart";
+   reg = <0x94000000 0x1000>;
+   reg-shift = <2>;
+
+
+
+
+
+   interrupt-parent = <&cpu0_intc>;
+   interrupts = <17>;
+   clock-frequency = <25000000>;
+   status = "disabled";
+  };
+
+  clint: clint@a0010000 {
+   compatible = "sifive,clint0";
+   reg = <0xa0010000 0x1000>;
+   interrupts-extended = <&cpu0_intc 3>;
+  };
+
+  mtimer: timer@a001bff8 {
+   compatible = "riscv,machine-timer";
+   reg = <0xa001bff8 0x8 0xa0014000 0x8>;
+   interrupts-extended = <&cpu0_intc 7>;
+   reg-names = "mtime", "mtimecmp";
+  };
+ };
+};
+# 2 "/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v/rhx100.dtsi" 2
+
+/ {
+ iccm0: memory@50000000 {
+  reg = <0x50000000 0x20000>;
+  device_type = "memory";
+ };
+
+ dccm0: memory@50200000 {
+  reg = <0x50200000 0x40000>;
+  device_type = "memory";
+ };
+};
+# 4 "/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rhx100.dts" 2
+
+/ {
+ compatible = "snps,rhx100";
+ model = "Synopsys RHX100";
+
+ aliases {
+  uart-0 = &uart0;
+ };
+
+ chosen {
+  zephyr,flash = &iccm0;
+  zephyr,sram = &dccm0;
+  zephyr,console = &uart0;
+  zephyr,shell-uart = &uart0;
+ };
+};
+
+&uart0 {
+ current-speed = <115200>;
+ status = "okay";
+};
+# 0 "<command-line>" 2
+# 1 "/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/misc/empty_file.c"
