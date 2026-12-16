@@ -1,0 +1,38 @@
+# Available runners configured by board.cmake.
+runners:
+- arc-nsim
+- mdb-nsim
+- mdb-hw
+- lldbac
+
+# Default flash runner if --runner is not given.
+flash-runner: arc-nsim
+
+# Default debug runner if --runner is not given.
+debug-runner: arc-nsim
+
+# Common runner configuration values.
+config:
+  board_dir: /proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v
+  # Build outputs:
+  elf_file: zephyr.elf
+  hex_file: zephyr.hex
+  bin_file: zephyr.bin
+  # Host tools:
+  gdb: /proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyr-sdk-1.0.0/gnu/riscv64-zephyr-elf/bin/riscv64-zephyr-elf-gdb
+  openocd: /proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyr-sdk-1.0.0/hosttools/sysroots/x86_64-pokysdk-linux/usr/bin/openocd
+  openocd_search:
+    - /proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyr-sdk-1.0.0/hosttools/sysroots/x86_64-pokysdk-linux/usr/share/openocd/scripts
+
+# Runner specific arguments
+args:
+  arc-nsim:
+    - --props=rmx100.props
+  mdb-nsim:
+    []
+
+  mdb-hw:
+    []
+
+  lldbac:
+    - --nsim-props=rmx100.props
