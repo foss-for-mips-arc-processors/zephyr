@@ -1,0 +1,60 @@
+cmake:
+  application:
+    configuration-dir: '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/samples/hello_world'
+    source-dir: '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/samples/hello_world'
+  board:
+    name: 'nsim_arc_v'
+    path:
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v'
+    qualifiers: 'rhx100'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/bindings'
+    files:
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rhx100.dts'
+    include-dirs:
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/ambiq/dts'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/atmel/include'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/bouffalolab/include'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/bouffalolab/include/zephyr'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/gigadevice/include'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/infineon/dts'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/microchip/include'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/microchip/dts'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/nuvoton/dts'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/nxp/dts'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/stm32/dts'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/ti/dts'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/include'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/include/zephyr'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/common'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/vendor'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/tricore'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/rx'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/x86'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/xtensa'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/sparc'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/riscv'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/posix'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/arm64'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/arm'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts/arc'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/dts'
+  kconfig:
+    files:
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rhx100_defconfig'
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/samples/hello_world/prj.conf'
+    user-files:
+     - '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/samples/hello_world/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyr-sdk-1.0.0'
+  zephyr:
+    version: '4.5.99'
+    zephyr-base: '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr'
+version: '0.1.0'
+west:
+  command: '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/.venv/bin/west build -p -b nsim_arc_v/rhx100 samples/hello_world -d build-c7-hello'
+  topdir: '/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject'
+  version: '1.5.0'
