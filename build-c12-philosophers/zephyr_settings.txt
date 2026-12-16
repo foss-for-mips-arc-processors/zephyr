@@ -1,0 +1,20 @@
+# WARNING. THIS FILE IS AUTO-GENERATED. DO NOT MODIFY!
+#
+# This file contains build system settings derived from your modules.
+#
+# Modules may be set via ZEPHYR_MODULES, ZEPHYR_EXTRA_MODULES,
+# and/or the west manifest file.
+#
+# See the Modules guide for more information.
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/adi"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/ambiq"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/atmel"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/bouffalolab"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/espressif"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/gigadevice"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/infineon"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/microchip"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/nuvoton"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/nxp"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/stm32"
+"DTS_ROOT":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/modules/hal/ti"

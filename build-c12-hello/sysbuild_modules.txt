@@ -1,0 +1,1 @@
+"mcuboot":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/bootloader/mcuboot":"/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/bootloader/mcuboot/boot/zephyr/sysbuild"
