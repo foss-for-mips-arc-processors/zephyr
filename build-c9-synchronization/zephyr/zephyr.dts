@@ -1,0 +1,105 @@
+/dts-v1/;
+
+/* node '/' defined in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:1 */
+/ {
+	#address-cells = < 0x1 >;   /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:2 */
+	#size-cells = < 0x1 >;      /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:3 */
+	compatible = "snps,rmx100"; /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:6 */
+	model = "Synopsys RMX100";  /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:7 */
+
+	/* node '/cpus' defined in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:5 */
+	cpus {
+		timebase-frequency = < 0x17d7840 >; /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:6 */
+		#address-cells = < 0x1 >;           /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:7 */
+		#size-cells = < 0x0 >;              /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:8 */
+
+		/* node '/cpus/cpu@0' defined in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:10 */
+		cpu0: cpu@0 {
+			compatible = "snps,av5rmx",
+			             "riscv";              /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:11 */
+			reg = < 0x0 >;                     /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:12 */
+			device_type = "cpu";               /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:13 */
+			clock-frequency = < 0x17d7840 >;   /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:14 */
+			riscv,isa-base = "rv32i";          /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:15 */
+			riscv,isa-extensions = "i",
+			                       "m",
+			                       "a",
+			                       "c",
+			                       "zicsr",
+			                       "zifencei"; /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:16 */
+
+			/* node '/cpus/cpu@0/interrupt-controller' defined in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:18 */
+			cpu0_intc: interrupt-controller {
+				compatible = "riscv,cpu-intc"; /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:19 */
+				interrupt-controller;          /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:20 */
+				#address-cells = < 0x0 >;      /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:21 */
+				#interrupt-cells = < 0x1 >;    /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:22 */
+				phandle = < 0x2 >;             /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:43 */
+			};
+		};
+	};
+
+	/* node '/soc' defined in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:27 */
+	soc {
+		compatible = "simple-bus";     /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:28 */
+		ranges;                        /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:29 */
+		interrupt-parent = < &clint >; /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:30 */
+		#address-cells = < 0x1 >;      /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:31 */
+		#size-cells = < 0x1 >;         /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:32 */
+
+		/* node '/soc/serial@94000000' defined in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:34 */
+		uart0: serial@94000000 {
+			compatible = "ns16550",
+			             "snps,dw-apb-uart";   /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:35 */
+			reg = < 0x94000000 0x1000 >;       /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:36 */
+			reg-shift = < 0x2 >;               /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:37 */
+			interrupt-parent = < &cpu0_intc >; /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:43 */
+			interrupts = < 0x11 >;             /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:44 */
+			clock-frequency = < 0x17d7840 >;   /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:45 */
+			current-speed = < 0x1c200 >;       /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:22 */
+			status = "okay";                   /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:23 */
+		};
+
+		/* node '/soc/clint@e0010000' defined in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:49 */
+		clint: clint@e0010000 {
+			compatible = "sifive,clint0";             /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:50 */
+			reg = < 0xe0010000 0x1000 >;              /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:51 */
+			interrupts-extended = < &cpu0_intc 0x3 >; /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:52 */
+			phandle = < 0x1 >;                        /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:30 */
+		};
+
+		/* node '/soc/timer@e001bff8' defined in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:55 */
+		mtimer: timer@e001bff8 {
+			compatible = "riscv,machine-timer";       /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:56 */
+			reg = < 0xe001bff8 0x8 0xe0014000 0x8 >;  /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:57 */
+			interrupts-extended = < &cpu0_intc 0x7 >; /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:58 */
+			reg-names = "mtime",
+			            "mtimecmp";                   /* in zephyr/boards/snps/nsim/arc_v/rmx1xx.dtsi:59 */
+		};
+	};
+
+	/* node '/memory@0' defined in zephyr/boards/snps/nsim/arc_v/rmx100.dtsi:4 */
+	sram0: memory@0 {
+		reg = < 0x0 0x100000 >; /* in zephyr/boards/snps/nsim/arc_v/rmx100.dtsi:5 */
+		device_type = "memory"; /* in zephyr/boards/snps/nsim/arc_v/rmx100.dtsi:6 */
+	};
+
+	/* node '/memory@200000' defined in zephyr/boards/snps/nsim/arc_v/rmx100.dtsi:9 */
+	dccm0: memory@200000 {
+		reg = < 0x200000 0x20000 >; /* in zephyr/boards/snps/nsim/arc_v/rmx100.dtsi:10 */
+		device_type = "memory";     /* in zephyr/boards/snps/nsim/arc_v/rmx100.dtsi:11 */
+	};
+
+	/* node '/aliases' defined in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:9 */
+	aliases {
+		uart-0 = &uart0; /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:10 */
+	};
+
+	/* node '/chosen' defined in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:13 */
+	chosen {
+		zephyr,flash = &sram0;      /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:14 */
+		zephyr,sram = &dccm0;       /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:15 */
+		zephyr,console = &uart0;    /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:16 */
+		zephyr,shell-uart = &uart0; /* in zephyr/boards/snps/nsim/arc_v/nsim_arc_v_rmx100.dts:17 */
+	};
+};

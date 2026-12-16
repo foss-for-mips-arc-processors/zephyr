@@ -1,0 +1,86 @@
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          676052 (bytes into file)
+  Flags:                             0x1, RVC, soft-float ABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         7
+  Size of section headers:           40 (bytes)
+  Number of section headers:         38
+  Section header string table index: 37
+
+Section Headers:
+  [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] rom_start         PROGBITS        00000000 000118 000018 00  AX  0   0  4
+  [ 2] reset             PROGBITS        00000018 000130 000004 00  AX  0   0  4
+  [ 3] exceptions        PROGBITS        0000001c 000134 00016e 00  AX  0   0  4
+  [ 4] text              PROGBITS        0000018c 0002a4 004d46 00  AX  0   0  4
+  [ 5] initlevel         PROGBITS        00004ed4 004fec 000030 00   A  0   0  4
+  [ 6] device_area       PROGBITS        00004f04 00501c 00001c 00   A  0   0  4
+  [ 7] sw_isr_table      PROGBITS        00004f20 005038 000090 00   A  0   0  4
+  [ 8] _static_thre[...] PROGBITS        00004fb0 0050c8 000030 00   A  0   0  8
+  [ 9] device_api_area   PROGBITS        00004fe0 0050f8 000014 00   A  0   0  4
+  [10] log_const_area    PROGBITS        00004ff4 00510c 000048 00   A  0   0  4
+  [11] log_backend_area  PROGBITS        0000503c 005154 000010 00   A  0   0  4
+  [12] tbss              NOBITS          0000504c 005164 000004 00 WAT  0   0  4
+  [13] rodata            PROGBITS        0000504c 005164 000b14 00   A  0   0  4
+  [14] .ramfunc          PROGBITS        00200000 005d38 000000 00   W  0   0  1
+  [15] datas             PROGBITS        00200000 005c78 000040 00  WA  0   0  4
+  [16] device_states     PROGBITS        00200040 005cb8 000004 00  WA  0   0  1
+  [17] log_mpsc_pbu[...] PROGBITS        00200044 005cbc 00002c 00  WA  0   0  4
+  [18] log_msg_ptr_area  PROGBITS        00200070 005ce8 000004 00  WA  0   0  4
+  [19] k_sem_area        PROGBITS        00200074 005cec 000030 00  WA  0   0  4
+  [20] bss               NOBITS          002000a8 005d38 0009a0 00  WA  0   0  8
+  [21] noinit            NOBITS          00200a50 005d38 001900 00  WA  0   0 16
+  [22] .last_ram_section NOBITS          00202350 005d38 000010 00  WA  0   0  1
+  [23] .comment          PROGBITS        00000000 005d38 00001f 01  MS  0   0  1
+  [24] .debug_aranges    PROGBITS        00000000 005d58 000fb0 00      0   0  8
+  [25] .debug_info       PROGBITS        00000000 006d08 049d15 00      0   0  1
+  [26] .debug_abbrev     PROGBITS        00000000 050a1d 00a2f1 00      0   0  1
+  [27] .debug_line       PROGBITS        00000000 05ad0e 021494 00      0   0  1
+  [28] .debug_frame      PROGBITS        00000000 07c1a4 002b4c 00      0   0  4
+  [29] .debug_str        PROGBITS        00000000 07ecf0 00633d 01  MS  0   0  1
+  [30] .debug_line_str   PROGBITS        00000000 08502d 0025a2 01  MS  0   0  1
+  [31] .debug_loclists   PROGBITS        00000000 0875cf 00d47b 00      0   0  1
+  [32] .debug_rnglists   PROGBITS        00000000 094a4a 002a21 00      0   0  1
+  [33] .riscv.attributes RISCV_ATTRIBUTE 00000000 09746b 000060 00      0   0  1
+  [34] .last_section     PROGBITS        00005c04 005d1c 00001c 00  WA  0   0  4
+  [35] .symtab           SYMTAB          00000000 0974cc 0062c0 10     36 500  4
+  [36] .strtab           STRTAB          00000000 09d78c 00778a 00      0   0  1
+  [37] .shstrtab         STRTAB          00000000 0a4f16 0001be 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  RISCV_ATTRIBUT 0x09746b 0x00000000 0x00000000 0x00060 0x00000 R   0x1
+  LOAD           0x000118 0x00000000 0x00000000 0x05b60 0x05b60 RWE 0x8
+  LOAD           0x005c78 0x00200000 0x00005b60 0x000a4 0x000a4 RW  0x4
+  LOAD           0x005d1c 0x00005c04 0x00005c04 0x0001c 0x0001c RW  0x4
+  LOAD           0x000000 0x002000a8 0x002000a8 0x00000 0x022b8 RW  0x10
+  TLS            0x005164 0x0000504c 0x0000504c 0x00000 0x00004 R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes 
+   01     rom_start reset exceptions text initlevel device_area sw_isr_table _static_thread_data_area device_api_area log_const_area log_backend_area rodata 
+   02     datas device_states log_mpsc_pbuf_area log_msg_ptr_area k_sem_area 
+   03     .last_section 
+   04     bss noinit .last_ram_section 
+   05     tbss 
+   06     

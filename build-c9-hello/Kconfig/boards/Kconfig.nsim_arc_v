@@ -1,0 +1,2 @@
+# Load board Kconfig descriptions.
+osource "/proj/scmips_scratch/moawad/zephyr/zephyr_ws/zephyrproject/zephyr/boards/snps/nsim/arc_v/Kconfig.nsim_arc_v"
